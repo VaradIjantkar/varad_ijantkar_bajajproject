@@ -1,0 +1,28 @@
+# ---------- Java / Maven ----------
+target/
+*.class
+*.log
+
+# ---------- IDE metadata ----------
+.metadata/
+.settings/
+.classpath
+.project
+.factorypath
+.idea/
+*.iml
+.vscode/
+
+# ---------- Node / Angular ----------
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+
+# ---------- OS ----------
+Thumbs.db
+.DS_Store
+
+# ---------- Local secrets ----------
+.env
+*.local.properties
