@@ -1,0 +1,329 @@
+@import "tailwindcss";
+
+/* ---------- Simple global styles for the banking app ---------- */
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6f8;
+  color: #222222;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+}
+
+/* Top navigation bar */
+.topbar {
+  background-color: #1f3c88;
+  color: #ffffff;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.topbar h1 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 8px;
+}
+
+.topbar nav a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.topbar nav a:hover {
+  background-color: #2b4fa8;
+}
+
+.topbar nav a.active {
+  background-color: #ffffff;
+  color: #1f3c88;
+}
+
+/* Page layout */
+.container {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px 40px 16px;
+}
+
+.card {
+  background-color: #ffffff;
+  border: 1px solid #dde3ea;
+  border-radius: 6px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+
+/* Forms */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  margin-bottom: 14px;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  color: #444444;
+  gap: 4px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+input,
+select {
+  padding: 8px 10px;
+  border: 1px solid #c9d2dd;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: #ffffff;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #1f3c88;
+}
+
+/* Buttons */
+button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  background-color: #1f3c88;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #2b4fa8;
+}
+
+button.secondary {
+  background-color: #6b7a90;
+}
+
+button.secondary:hover {
+  background-color: #55637a;
+}
+
+button.danger {
+  background-color: #c0392b;
+}
+
+button.danger:hover {
+  background-color: #a93226;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Messages */
+.success {
+  background-color: #e3f5e8;
+  border: 1px solid #a8dbb5;
+  color: #1e6b34;
+  padding: 10px 12px;
+  border-radius: 4px;
+}
+
+.error {
+  background-color: #fdecea;
+  border: 1px solid #f5c6c0;
+  color: #8f1d13;
+  padding: 10px 12px;
+  border-radius: 4px;
+}
+
+.empty {
+  color: #6b7a90;
+  padding: 10px 0;
+}
+
+.search {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid #e6ebf1;
+}
+
+th {
+  background-color: #f7f9fb;
+  font-size: 13px;
+  color: #444444;
+}
+
+tr:hover td {
+  background-color: #fafbfc;
+}
+
+.table-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.table-actions button {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Login / Signup pages ---------- */
+
+.auth-wrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 30px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #444444;
+}
+
+.auth-card button {
+  width: 100%;
+}
+
+.auth-card button:disabled {
+  background-color: #8a97ab;
+  cursor: not-allowed;
+}
+
+.hint {
+  font-size: 12px;
+  color: #6b7a90;
+}
+
+.switch {
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.switch a {
+  color: #1f3c88;
+}
+
+/* Logged in user in the top bar */
+.user-name {
+  font-size: 14px;
+  padding: 8px 4px;
+}
+
+.topbar button.logout {
+  background-color: transparent;
+  border: 1px solid #ffffff;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.topbar button.logout:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ---------- Dashboard ---------- */
+
+.subtitle {
+  color: #6b7a90;
+  margin-top: -8px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.summary-card {
+  background-color: #ffffff;
+  border: 1px solid #dde3ea;
+  border-radius: 6px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.summary-card span {
+  font-size: 13px;
+  color: #6b7a90;
+}
+
+.summary-card strong {
+  font-size: 24px;
+  color: #1f3c88;
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #1f3c88;
+  font-size: 14px;
+}
+
+/* Inline validation messages */
+.field-error {
+  color: #c0392b;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

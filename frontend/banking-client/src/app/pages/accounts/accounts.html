@@ -1,0 +1,116 @@
+<h2>My accounts</h2>
+
+@if (successMessage()) {
+  <p class="success">{{ successMessage() }}</p>
+}
+
+@if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+}
+
+@if (accounts().length === 0) {
+  <div class="card">
+    <p class="empty">No account is linked to your profile yet.</p>
+  </div>
+} @else {
+  <div class="card">
+    <h3>Deposit / Withdraw</h3>
+
+    <div class="form-grid">
+      <label>
+        Account
+        <select
+          name="accountId"
+          [(ngModel)]="moneyForm.accountId"
+          (ngModelChange)="onAccountChange()"
+        >
+          @for (account of accounts(); track account.id) {
+            <option [ngValue]="account.id">
+              {{ account.accountNumber }} ({{ account.accountType }})
+            </option>
+          }
+        </select>
+      </label>
+
+      <label>
+        Amount
+        <input name="amount" type="number" min="0.01" step="0.01" [(ngModel)]="moneyForm.amount" />
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" (click)="deposit()">Deposit</button>
+      <button type="button" class="secondary" (click)="withdraw()">Withdraw</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Account details</h3>
+
+    <input
+      class="search"
+      name="search"
+      placeholder="Search by account number or type"
+      [ngModel]="searchText()"
+      (ngModelChange)="onSearch($event)"
+    />
+
+    @if (filteredAccounts().length === 0) {
+      <p class="empty">No account matches your search.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Account number</th>
+            <th>Type</th>
+            <th>Balance</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (account of filteredAccounts(); track account.id) {
+            <tr>
+              <td>{{ account.accountNumber }}</td>
+              <td>{{ account.accountType }}</td>
+              <td>₹{{ account.balance | number: '1.2-2' }}</td>
+              <td class="table-actions">
+                <button type="button" class="danger" (click)="closeAccount(account)">
+                  Close account
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+
+  <div class="card">
+    <h3>Recent transactions</h3>
+
+    @if (transactions().length === 0) {
+      <p class="empty">No transactions for this account yet.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Balance after</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (transaction of transactions(); track transaction.id) {
+            <tr>
+              <td>{{ transaction.createdAt | date: 'dd MMM yyyy, h:mm a' }}</td>
+              <td>{{ transaction.type }}</td>
+              <td>₹{{ transaction.amount | number: '1.2-2' }}</td>
+              <td>₹{{ transaction.balanceAfter | number: '1.2-2' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+}

@@ -1,0 +1,19 @@
+<header class="topbar">
+  <h1>Simple Banking</h1>
+  <nav>
+    @if (authService.currentUser()) {
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/accounts" routerLinkActive="active">My Accounts</a>
+      <a routerLink="/profile" routerLinkActive="active">Profile</a>
+      <span class="user-name">Hi, {{ authService.currentUser()!.firstName }}</span>
+      <button type="button" class="logout" (click)="logout()">Logout</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="active">Login</a>
+      <a routerLink="/signup" routerLinkActive="active">Sign Up</a>
+    }
+  </nav>
+</header>
+
+<main class="container">
+  <router-outlet></router-outlet>
+</main>

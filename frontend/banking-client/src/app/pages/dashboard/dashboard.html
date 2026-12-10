@@ -1,0 +1,57 @@
+@if (authService.currentUser(); as user) {
+  <h2>Welcome back, {{ user.firstName }}</h2>
+  <p class="subtitle">This is your personal banking dashboard.</p>
+}
+
+@if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+}
+
+<div class="summary-grid">
+  <div class="summary-card">
+    <span>Total balance</span>
+    <strong>₹{{ totalBalance() | number: '1.2-2' }}</strong>
+  </div>
+
+  <div class="summary-card">
+    <span>Your accounts</span>
+    <strong>{{ accounts().length }}</strong>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Your accounts</h3>
+
+  @if (accounts().length === 0) {
+    <p class="empty">No account is linked to your profile yet.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Account number</th>
+          <th>Type</th>
+          <th>Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (account of accounts(); track account.id) {
+          <tr>
+            <td>{{ account.accountNumber }}</td>
+            <td>{{ account.accountType }}</td>
+            <td>₹{{ account.balance | number: '1.2-2' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  <a class="card-link" routerLink="/accounts">Deposit or withdraw money</a>
+</div>
+
+<div class="card">
+  <h3>Your profile</h3>
+  <p class="empty">
+    Logged in as {{ authService.currentUser()?.email }}
+  </p>
+  <a class="card-link" routerLink="/profile">View or edit your details</a>
+</div>

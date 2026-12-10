@@ -1,0 +1,82 @@
+<h2>My profile</h2>
+
+@if (successMessage()) {
+  <p class="success">{{ successMessage() }}</p>
+}
+
+@if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+}
+
+<div class="card">
+  <form (ngSubmit)="save()" #profileForm="ngForm">
+    <div class="form-grid">
+      <label>
+        First name
+        <input
+          name="firstName"
+          [(ngModel)]="form.firstName"
+          required
+          maxlength="50"
+          #firstNameField="ngModel"
+        />
+        @if (firstNameField.invalid && firstNameField.touched) {
+          <span class="field-error">First name is required.</span>
+        }
+      </label>
+
+      <label>
+        Last name
+        <input
+          name="lastName"
+          [(ngModel)]="form.lastName"
+          required
+          maxlength="50"
+          #lastNameField="ngModel"
+        />
+        @if (lastNameField.invalid && lastNameField.touched) {
+          <span class="field-error">Last name is required.</span>
+        }
+      </label>
+
+      <label>
+        Email
+        <input
+          name="email"
+          type="email"
+          [(ngModel)]="form.email"
+          required
+          email
+          #emailField="ngModel"
+        />
+        @if (emailField.invalid && emailField.touched) {
+          <span class="field-error">Enter a valid email address.</span>
+        }
+      </label>
+
+      <label>
+        Phone
+        <input
+          name="phone"
+          [(ngModel)]="form.phone"
+          required
+          pattern="[0-9]{10}"
+          maxlength="10"
+          #phoneField="ngModel"
+        />
+        @if (phoneField.invalid && phoneField.touched) {
+          <span class="field-error">Phone number must be 10 digits.</span>
+        }
+      </label>
+
+      <label class="full-width">
+        Address
+        <input name="address" [(ngModel)]="form.address" maxlength="255" />
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="profileForm.invalid">Save changes</button>
+    </div>
+  </form>
+</div>

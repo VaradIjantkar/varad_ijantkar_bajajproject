@@ -1,0 +1,94 @@
+<h2>Customers</h2>
+
+@if (successMessage()) {
+  <p class="success">{{ successMessage() }}</p>
+}
+
+@if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+}
+
+<div class="card">
+  <h3>{{ editingId() === null ? 'Add customer' : 'Edit customer' }}</h3>
+
+  <form (ngSubmit)="save()">
+    <div class="form-grid">
+      <label>
+        First name
+        <input name="firstName" [(ngModel)]="form.firstName" required />
+      </label>
+
+      <label>
+        Last name
+        <input name="lastName" [(ngModel)]="form.lastName" required />
+      </label>
+
+      <label>
+        Email
+        <input name="email" type="email" [(ngModel)]="form.email" required />
+      </label>
+
+      <label>
+        Phone
+        <input name="phone" [(ngModel)]="form.phone" maxlength="10" required />
+      </label>
+
+      <label class="full-width">
+        Address
+        <input name="address" [(ngModel)]="form.address" />
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="submit">{{ editingId() === null ? 'Save customer' : 'Update customer' }}</button>
+
+      @if (editingId() !== null) {
+        <button type="button" class="secondary" (click)="cancelEdit()">Cancel</button>
+      }
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Customer list</h3>
+
+  <input
+    class="search"
+    name="search"
+    placeholder="Search by name or email"
+    [ngModel]="searchText"
+    (ngModelChange)="onSearch($event)"
+  />
+
+  @if (customers().length === 0) {
+    <p class="empty">No customers found.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Address</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (customer of customers(); track customer.id) {
+          <tr>
+            <td>{{ customer.id }}</td>
+            <td>{{ customer.firstName }} {{ customer.lastName }}</td>
+            <td>{{ customer.email }}</td>
+            <td>{{ customer.phone }}</td>
+            <td>{{ customer.address }}</td>
+            <td class="table-actions">
+              <button type="button" (click)="edit(customer)">Edit</button>
+              <button type="button" class="danger" (click)="remove(customer)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

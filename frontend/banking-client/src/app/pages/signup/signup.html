@@ -1,0 +1,98 @@
+<div class="auth-wrap">
+  <div class="card auth-card">
+    <h2>Create an account</h2>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    <form (ngSubmit)="signup()" #signupForm="ngForm">
+      <label>
+        First name
+        <input
+          name="firstName"
+          [(ngModel)]="firstName"
+          required
+          maxlength="50"
+          #firstNameField="ngModel"
+        />
+        @if (firstNameField.invalid && firstNameField.touched) {
+          <span class="field-error">First name is required.</span>
+        }
+      </label>
+
+      <label>
+        Last name
+        <input
+          name="lastName"
+          [(ngModel)]="lastName"
+          required
+          maxlength="50"
+          #lastNameField="ngModel"
+        />
+        @if (lastNameField.invalid && lastNameField.touched) {
+          <span class="field-error">Last name is required.</span>
+        }
+      </label>
+
+      <label>
+        Email
+        <input
+          name="email"
+          type="email"
+          [(ngModel)]="email"
+          required
+          email
+          #emailField="ngModel"
+        />
+        @if (emailField.invalid && emailField.touched) {
+          <span class="field-error">Enter a valid email address.</span>
+        }
+      </label>
+
+      <label>
+        Phone
+        <input
+          name="phone"
+          [(ngModel)]="phone"
+          required
+          pattern="[0-9]{10}"
+          maxlength="10"
+          #phoneField="ngModel"
+        />
+        @if (phoneField.invalid && phoneField.touched) {
+          <span class="field-error">Phone number must be 10 digits.</span>
+        }
+      </label>
+
+      <label>
+        Address
+        <input name="address" [(ngModel)]="address" maxlength="255" />
+      </label>
+
+      <label>
+        Password (minimum 6 characters)
+        <input
+          name="password"
+          type="password"
+          [(ngModel)]="password"
+          required
+          minlength="6"
+          maxlength="72"
+          #passwordField="ngModel"
+        />
+        @if (passwordField.invalid && passwordField.touched) {
+          <span class="field-error">Password must be at least 6 characters.</span>
+        }
+      </label>
+
+      <button type="submit" [disabled]="signupForm.invalid || loading()">
+        {{ loading() ? 'Creating account...' : 'Sign up' }}
+      </button>
+    </form>
+
+    <p class="switch">
+      Already have an account? <a routerLink="/login">Login</a>
+    </p>
+  </div>
+</div>

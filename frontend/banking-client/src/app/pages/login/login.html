@@ -1,0 +1,52 @@
+<div class="auth-wrap">
+  <div class="card auth-card">
+    <h2>Login</h2>
+
+    <p class="hint">
+      Sample login: aarav.sharma@example.com / password123
+    </p>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    <form (ngSubmit)="login()" #loginForm="ngForm">
+      <label>
+        Email
+        <input
+          name="email"
+          type="email"
+          [(ngModel)]="email"
+          required
+          email
+          #emailField="ngModel"
+        />
+        @if (emailField.invalid && emailField.touched) {
+          <span class="field-error">Enter a valid email address.</span>
+        }
+      </label>
+
+      <label>
+        Password
+        <input
+          name="password"
+          type="password"
+          [(ngModel)]="password"
+          required
+          #passwordField="ngModel"
+        />
+        @if (passwordField.invalid && passwordField.touched) {
+          <span class="field-error">Password is required.</span>
+        }
+      </label>
+
+      <button type="submit" [disabled]="loginForm.invalid || loading()">
+        {{ loading() ? 'Logging in...' : 'Login' }}
+      </button>
+    </form>
+
+    <p class="switch">
+      New here? <a routerLink="/signup">Create an account</a>
+    </p>
+  </div>
+</div>
