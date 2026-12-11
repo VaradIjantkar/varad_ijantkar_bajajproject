@@ -5,7 +5,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
 
-// This class talks to the customer-service using REST.
 @Component
 public class CustomerClient {
 

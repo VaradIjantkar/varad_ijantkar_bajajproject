@@ -2,7 +2,6 @@ package com.banking.customer.dto;
 
 import com.banking.customer.entity.Customer;
 
-// This is what we send back to the frontend. It is safer than sending the entity directly.
 public class CustomerResponse {
 
     private Long id;

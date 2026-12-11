@@ -1,6 +1,5 @@
 package com.banking.customer.dto;
 
-// Sent back after a successful signup or login.
 public class AuthResponse {
 
     private String token;

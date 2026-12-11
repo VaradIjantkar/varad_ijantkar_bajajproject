@@ -3,7 +3,6 @@ package com.banking.customer.dto;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
-// Email and password that the user types on the login page.
 public class LoginRequest {
 
     @NotBlank(message = "Email is required")

@@ -5,7 +5,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-// This is what the frontend sends when a new customer creates an account.
 public class SignupRequest {
 
     @NotBlank(message = "First name is required")

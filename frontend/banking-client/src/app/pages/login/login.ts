@@ -21,7 +21,6 @@ export class Login implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // Already logged in? Then the login page is not needed.
     if (this.authService.isLoggedIn()) {
       this.router.navigate(['/dashboard']);
     }

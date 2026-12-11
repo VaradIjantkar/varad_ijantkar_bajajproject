@@ -7,7 +7,6 @@ import jakarta.validation.constraints.Pattern;
 
 import java.math.BigDecimal;
 
-// This is what the frontend sends when a new account is opened.
 public class AccountRequest {
 
     @NotNull(message = "Customer id is required")

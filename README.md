@@ -4,9 +4,6 @@ A small full-stack banking application built with Spring Boot microservices, MyS
 A customer can sign up, log in, see a personal dashboard, deposit or withdraw money, look at
 transaction history, edit their profile and close an account.
 
-This project was built as an intermediate-level learning project, so the code is intentionally
-simple and readable instead of using advanced patterns.
-
 ## Features
 
 - Signup and login with JWT authentication (BCrypt password hashing)

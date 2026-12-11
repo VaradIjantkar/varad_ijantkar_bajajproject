@@ -10,7 +10,6 @@ export class AuthService {
   private tokenKey = 'banking_token';
   private userKey = 'banking_user';
 
-  // The navbar reads this signal to show the logged in user's name.
   currentUser = signal<Customer | null>(this.readUserFromStorage());
 
   constructor(private http: HttpClient) {}
@@ -37,7 +36,6 @@ export class AuthService {
     return localStorage.getItem(this.tokenKey) !== null;
   }
 
-  // Called after the profile is edited so the navbar shows the new name.
   updateCurrentUser(customer: Customer): void {
     localStorage.setItem(this.userKey, JSON.stringify(customer));
     this.currentUser.set(customer);

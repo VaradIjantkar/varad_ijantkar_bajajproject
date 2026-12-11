@@ -26,7 +26,6 @@ export class Accounts implements OnInit {
     amount: null as number | null,
   };
 
-  // Simple filter on the accounts that are already loaded.
   filteredAccounts = computed(() => {
     const text = this.searchText().trim().toLowerCase();
 

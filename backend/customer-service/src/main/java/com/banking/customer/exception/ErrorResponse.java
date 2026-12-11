@@ -2,7 +2,6 @@ package com.banking.customer.exception;
 
 import java.time.LocalDateTime;
 
-// A small and simple error body that we send back to the frontend.
 public class ErrorResponse {
 
     private LocalDateTime timestamp;

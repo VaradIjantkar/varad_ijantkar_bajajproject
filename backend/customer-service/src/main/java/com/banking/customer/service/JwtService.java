@@ -10,7 +10,6 @@ import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
-// Creates the JWT token that the frontend sends with every request.
 @Service
 public class JwtService {
 

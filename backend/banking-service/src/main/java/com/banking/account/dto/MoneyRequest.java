@@ -5,7 +5,6 @@ import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
 
-// Used for deposit and withdraw requests.
 public class MoneyRequest {
 
     @NotNull(message = "Amount is required")

@@ -28,7 +28,6 @@ export class Signup implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // Already logged in? Then the signup page is not needed.
     if (this.authService.isLoggedIn()) {
       this.router.navigate(['/dashboard']);
     }
