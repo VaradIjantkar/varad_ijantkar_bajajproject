@@ -169,8 +169,14 @@ cd backend/banking-service
 .\mvnw.cmd test
 ```
 
-Tests use an in-memory H2 database, so they do not need MySQL. Manual test cases for the
-UI are listed in [docs/test-cases/test-cases.md](docs/test-cases/test-cases.md).
+Tests use an in-memory H2 database, so they do not need MySQL. Manual and API test cases with
+evidence are listed in [docs/test-cases/test-cases.md](docs/test-cases/test-cases.md).
+
+The API collection can be executed with Newman (requires the stack to be running):
+
+```powershell
+npx newman run postman/Banking-Project.postman_collection.json
+```
 
 ## Project structure
 
