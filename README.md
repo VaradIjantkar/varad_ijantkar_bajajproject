@@ -84,8 +84,9 @@ $env:BANKING_SERVICE_PASSWORD = "<banking-password>"
 $env:JWT_SECRET = "replace-with-a-long-random-secret"
 ```
 
-If `JWT_SECRET` is not set, a demo secret from `application.properties` is used. It must be the
-same for customer-service and api-gateway.
+`JWT_SECRET` is required by customer-service, banking-service and api-gateway, and it must be
+the same value in all three. No signing secret is committed to the repository; see
+`.env.example` for the placeholders.
 
 ## Build and run (startup order)
 

@@ -33,6 +33,7 @@ service-to-service call. The frontend never calls a business service directly.
 
 - Passwords are hashed with BCrypt.
 - Login returns an HS256 JWT signed with a shared secret (`JWT_SECRET`).
+- The signing secret is never committed; every service reads it from the environment.
 - The token contains `sub` (email), `customerId` and an expiry (24 hours).
 - The gateway validates the signature and expiry for all `/api/**` routes except auth.
 - customer-service and banking-service also validate the token, so direct access to

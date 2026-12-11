@@ -41,8 +41,9 @@ If you prefer to run them manually, use `database/schema.sql` and `database/samp
 
 ## 3. Set environment variables
 
-The services read the database passwords from environment variables. The JWT secret must be
-the same for customer-service and the gateway.
+The services read the database passwords from environment variables. `JWT_SECRET` is required
+by customer-service, banking-service and api-gateway and must be identical in all three.
+Placeholders are listed in `.env.example` at the repository root.
 
 ```powershell
 $env:CUSTOMER_SERVICE_PASSWORD = "customer-pass"
@@ -50,7 +51,8 @@ $env:BANKING_SERVICE_PASSWORD = "banking-pass"
 $env:JWT_SECRET = "a-long-random-secret-at-least-32-characters"
 ```
 
-If `JWT_SECRET` is not set, the demo value in `application.properties` is used.
+If `JWT_SECRET` is not set, the services fail at startup with
+`Could not resolve placeholder 'JWT_SECRET'`.
 
 ## 4. Start the components in order
 
@@ -148,7 +150,8 @@ Stop the Angular dev server with `Ctrl + C`.
 |---|---|
 | `Communications link failure` | MySQL is not running or the port is not 3306 |
 | `Access denied for user` | Database user/password missing; check the environment variables |
-| `JWT signature does not match` | `JWT_SECRET` differs between customer-service and gateway |
+| `JWT signature does not match` | `JWT_SECRET` differs between customer-service, banking-service and gateway |
+| `Could not resolve placeholder 'JWT_SECRET'` | Export `JWT_SECRET` before starting the services |
 | 401 on every API call | Log in again and send `Authorization: Bearer <token>` |
 | Port already in use | Stop the old process or change `server.port` |
 | Gateway returns 503 | The target service is still starting; wait a few seconds and retry |
