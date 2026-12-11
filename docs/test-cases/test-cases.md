@@ -79,6 +79,25 @@ Covered status codes: `200`, `201`, `204`, `400`, `401`, `403`, `404`, `409`.
 The collection signs up a test user at the start and deletes it in the final `Cleanup` request,
 so repeated runs leave the sample data unchanged.
 
+## Docker Compose run
+
+The complete stack was also built and started from a fresh database volume with
+`docker compose up --build -d`. The run used alternate host ports because the manual stack was
+already using the defaults; the containers always use the standard ports internally.
+
+| Check | Result |
+|---|---|
+| Images built (`backend/Dockerfile`, frontend `Dockerfile`) | 5 images |
+| Containers | gateway, customer, banking, registry, frontend and mysql running; mysql healthy |
+| Database bootstrap (`database/docker-init.sh`) | `customer_db` and `banking_db` created with the service users |
+| Flyway on first start | 3 customers, 3 accounts |
+| Service discovery | `API-GATEWAY`, `CUSTOMER-SERVICE`, `BANKING-SERVICE` registered |
+| UI through the nginx container | login → `/dashboard`, "Hi, Aarav", ₹30,000.00 |
+| Newman through the container gateway | 21 requests, 0 failed |
+| Restart (`docker compose down` then `up -d`) | rows and Flyway history unchanged |
+
+Evidence: [`docker-run.txt`](docker-run.txt).
+
 ## Regression after changes
 
 | Change | Re-tests performed | Result |
@@ -86,6 +105,7 @@ so repeated runs leave the sample data unchanged.
 | JWT auth, ownership checks, transaction history | All 4 backend test suites + UI login/accounts/deposit/close + Postman collection | Pass |
 | Java packages renamed to `com.banking.*` | Clean build of all modules, all tests, services restarted, login/accounts API | Pass |
 | `JWT_SECRET` made mandatory, unused page removed | Clean clone from GitHub: all tests, `npm ci`, `npm run build`, full stack started with env vars, login/accounts/UI/401 | Pass |
+| Docker Compose setup (Dockerfiles, nginx proxy, configurable CORS origin) | Gateway tests, image build, fresh-volume start, UI login through nginx, Newman on the container gateway, restart persistence | Pass |
 
 ## Notes and limitations
 

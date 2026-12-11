@@ -51,6 +51,7 @@ See [docs/architecture.md](docs/architecture.md) for the full component descript
 - JDK 21
 - MySQL 8.4 running on `localhost:3306`
 - Node.js 20+ and npm
+- (Optional) Docker Desktop for the container setup
 - (Optional) Postman for the API collection
 
 ## Database setup
@@ -113,6 +114,33 @@ npm start
 ```
 
 Then open <http://localhost:4200>.
+
+## Run with Docker Compose (optional)
+
+The whole stack can also run in containers. Docker Compose starts MySQL, the four Spring Boot
+services and the Angular app, and the frontend container proxies `/api` to the gateway, so the
+browser only needs one URL.
+
+```powershell
+Copy-Item .env.example .env      # fill in your own values once
+docker compose up --build -d     # first build takes a few minutes
+docker compose ps                # wait until every service is running
+```
+
+Open <http://localhost:4200> and log in with the sample accounts below.
+
+Useful commands:
+
+```powershell
+docker compose logs -f customer-service   # follow one service
+docker compose down                       # stop the stack, keep the database
+docker compose down -v                    # stop and delete the database volume
+```
+
+MySQL is published on `127.0.0.1:3307` to avoid clashing with a local MySQL on 3306.
+Host ports can be changed in `.env` (`MYSQL_PORT`, `GATEWAY_PORT`, ...). Flyway creates the
+tables and sample data inside the container database on the first start, exactly like the
+manual setup.
 
 ## Sample login
 
@@ -188,8 +216,10 @@ frontend/
 database/
   schema.sql          database and table creation
   sample-data.sql     sample customers, accounts and transactions
+  docker-init.sh      creates the databases and users in the MySQL container
 docs/                 architecture, database, API, execution and testing documents
 postman/              Postman collection
+docker-compose.yml    optional container setup for the whole stack
 ```
 
 ## Screenshots

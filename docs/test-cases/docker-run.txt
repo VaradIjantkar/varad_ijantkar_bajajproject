@@ -1,0 +1,111 @@
+﻿Docker Compose run - 11 December 2026
+Command: docker compose up --build -d (fresh database volume)
+Host ports used for this run: gateway 18080, registry 18761, customer 18082,
+banking 18083, frontend 14200, mysql 13307 (the local stack already used the defaults)
+
+Containers
+api-gateway        Up
+banking-service    Up
+customer-service   Up
+frontend           Up
+mysql              Up (healthy)
+service-registry   Up
+
+Eureka applications: API-GATEWAY, BANKING-SERVICE, CUSTOMER-SERVICE
+
+UI check (headless Chromium, http://localhost:14200): login redirected to /dashboard,
+greeting "Hi, Aarav", total balance 30,000.00, token stored.
+
+Database after first start (Flyway migrations): 3 customers, 3 accounts.
+
+newman
+
+Simple Banking App
+
+Γûí Authentication
+Γöö Login (saves token)
+  POST http://localhost:18080/api/auth/login [200 OK, 721B, 133ms]
+  ΓêÜ  login returns a token
+
+Γöö Signup
+  POST http://localhost:18080/api/auth/signup [201 Created, 723B, 171ms]
+
+Γöö Login with wrong password (401)
+  POST http://localhost:18080/api/auth/login [401 Unauthorized, 511B, 108ms]
+
+Γöö Signup with existing email (409)
+  POST http://localhost:18080/api/auth/signup [409 Conflict, 542B, 23ms]
+
+Γûí Profile
+Γöö Get my profile
+  GET http://localhost:18080/api/customers/4 [200 OK, 519B, 78ms]
+
+Γöö Update my profile
+  PUT http://localhost:18080/api/customers/4 [200 OK, 519B, 49ms]
+
+Γöö Forbidden: another customer (403)
+  GET http://localhost:18080/api/customers/2 [403 Forbidden, 526B, 29ms]
+
+Γûí Accounts
+Γöö No token (401)
+  GET http://localhost:18080/api/accounts [401 Unauthorized, 363B, 11ms]
+
+Γöö Invalid token (401)
+  GET http://localhost:18080/api/accounts [401 Unauthorized, 575B, 15ms]
+
+Γöö List my accounts
+  GET http://localhost:18080/api/accounts [200 OK, 398B, 31ms]
+
+Γöö Get account by id
+  GET http://localhost:18080/api/accounts/1 [403 Forbidden, 525B, 62ms]
+
+Γöö Account not found (404)
+  GET http://localhost:18080/api/accounts/999999 [404 Not Found, 516B, 28ms]
+
+Γöö Open account
+  POST http://localhost:18080/api/accounts [201 Created, 541B, 125ms]
+
+Γöö Deposit
+  POST http://localhost:18080/api/accounts/4/deposit [200 OK, 534B, 47ms]
+
+Γöö Withdraw
+  POST http://localhost:18080/api/accounts/4/withdraw [200 OK, 533B, 35ms]
+
+Γöö Withdraw more than balance (400)
+  POST http://localhost:18080/api/accounts/4/withdraw [400 Bad Request, 526B, 24ms]
+
+Γöö Deposit negative amount (400)
+  POST http://localhost:18080/api/accounts/4/deposit [400 Bad Request, 514B, 40ms]
+
+Γöö Transaction history
+  GET http://localhost:18080/api/accounts/4/transactions [200 OK, 611B, 51ms]
+
+Γöö Close account
+  DELETE http://localhost:18080/api/accounts/4 [204 No Content, 353B, 39ms]
+
+Γöö Forbidden: another customer's account (403)
+  GET http://localhost:18080/api/accounts/3 [403 Forbidden, 524B, 32ms]
+
+Γûí Cleanup
+Γöö Delete signup test user
+  DELETE http://localhost:18080/api/customers/4 [204 No Content, 353B, 39ms]
+
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé                         Γöé          executed Γöé            failed Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé              iterations Γöé                 1 Γöé                 0 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé                requests Γöé                21 Γöé                 0 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé            test-scripts Γöé                 3 Γöé                 0 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé      prerequest-scripts Γöé                 0 Γöé                 0 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé              assertions Γöé                 1 Γöé                 0 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé total run duration: 2.8s                                        Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé total data received: 2.39kB (approx)                            Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé average response time: 55ms [min: 11ms, max: 171ms, s.d.: 42ms] Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ

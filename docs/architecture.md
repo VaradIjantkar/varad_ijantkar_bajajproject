@@ -56,3 +56,11 @@ service-to-service call. The frontend never calls a business service directly.
 - banking-service -> banking_db, customer-service (REST), Eureka
 - api-gateway -> both services through Eureka
 - Angular -> api-gateway
+
+## Running with containers
+
+`docker-compose.yml` maps the same architecture onto one Docker network. Container names replace
+`localhost`: services reach MySQL at `mysql:3306` and Eureka at `service-registry:8761`, and
+banking-service calls `customer-service:8082`. The frontend is served by nginx, which forwards
+`/api` to `api-gateway:8080`, so the browser only talks to the frontend port. MySQL is published
+on host port 3307 by default to avoid a clash with an existing local MySQL on 3306.

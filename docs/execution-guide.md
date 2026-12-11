@@ -144,6 +144,49 @@ Get-Process java | Where-Object { $_.Path -like "*jdk-21*" } | Stop-Process
 
 Stop the Angular dev server with `Ctrl + C`.
 
+## 8. Run everything with Docker Compose (optional)
+
+This is an alternative to sections 1–7. Docker starts MySQL 8.4, the four Spring Boot services
+and the Angular app, all in one command. Java, Maven, Node and MySQL do not need to be installed
+on the host.
+
+1. Copy the environment file once and set your own values:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+`.env` is ignored by Git. Change at least `JWT_SECRET`, `MYSQL_ROOT_PASSWORD`,
+`CUSTOMER_SERVICE_PASSWORD` and `BANKING_SERVICE_PASSWORD`.
+
+2. Build and start, then wait for the services:
+
+```powershell
+docker compose up --build -d
+docker compose ps
+```
+
+The first build downloads Maven and npm dependencies, so it takes a few minutes. The stack is
+ready when `api-gateway`, `customer-service`, `banking-service` and `frontend` are running and
+`http://localhost:8761/eureka/apps` lists the services.
+
+3. Open <http://localhost:4200> and log in with `aarav.sharma@example.com` / `password123`.
+
+The same checks as section 5 apply. MySQL is published on `127.0.0.1:3307` so it does not clash
+with a local MySQL on 3306. Inside the containers the applications use `mysql:3306`,
+`service-registry:8761` and `customer-service:8082`; `docker-init.sh` creates both databases and
+the two service users, and Flyway creates the tables and sample data.
+
+4. Stop the stack:
+
+```powershell
+docker compose down        # stop everything, keep the database volume
+docker compose down -v     # stop everything and delete the database volume
+```
+
+Use `docker compose logs -f <service>` to watch a single service, for example
+`docker compose logs -f customer-service`.
+
 ## Troubleshooting
 
 | Problem | Fix |
@@ -155,3 +198,6 @@ Stop the Angular dev server with `Ctrl + C`.
 | 401 on every API call | Log in again and send `Authorization: Bearer <token>` |
 | Port already in use | Stop the old process or change `server.port` |
 | Gateway returns 503 | The target service is still starting; wait a few seconds and retry |
+| `docker compose` says a port is already allocated | Change the matching host port in `.env` (`GATEWAY_PORT`, `FRONTEND_PORT`, ...) |
+| Docker stack starts with an empty database | Run `docker compose down -v` once; `docker-init.sh` only runs on a fresh volume |
+| Docker build fails at `npm ci` | Delete `frontend/banking-client/package-lock.json` only if you changed dependencies, then rebuild |
